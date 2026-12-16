@@ -1038,7 +1038,7 @@ $(`<div class="c"><h1>Hasil tryout</h1><p style="font-size:1.2rem"><b>Total ${to
 <div class="c"><h1 style="font-size:1.15rem">Pembahasan</h1>${D.map((q,k)=>{const t=q[0]=="TKP";return`<div class="pb" data-s="${[A[k]==null?'kosong':'',R[k]?'ragu':'',A[k]!=null&&sc(q,A[k])<5?'salah':''].join(' ')}" style="margin-bottom:16px"><p><b>${k+1}. [${q[0]} · ${TP(q)}]</b> ${q[1]}</p><div class="qi">${q[6]||''}</div><p class="mu">${A[k]==null?'Tidak dijawab':'Skor kamu '+sc(q,A[k])+' dari 5'} · Jawaban terbaik: <b>${'ABCDE'[q[0]=='TKP'?q[3].indexOf(5):q[3]]}</b></p>${q[2].map((o,j)=>{const good=t?q[3][j]==5:q[3]==j;return`<div class="o ${good?"k":A[k]===j?"x":""}" style="padding:6px 10px;border:1px solid var(--bd);border-radius:8px;margin:4px 0"><b>${"ABCDE"[j]}.</b> ${o}${t?` <span class="mu">(skor ${q[3][j]})</span>`:""}${A[k]===j?" ← jawabanmu":""}</div>`}).join("")}<div class="ex">${q[4]}</div></div>`}).join("")}</div>`)}
 // ===== Tahap 1: akun, beranda, Tryout Saya =====
 // Isi URL dan anon key Supabase saat website dipasang sendiri (GitHub Pages, dsb.). Kosong = mode pratinjau.
-const SB={url:'https://qkcsbqtbopbfyihyptch.supabase.co/rest/v1/',key:'sb_publishable_TT4GhlsbzX8H7Tmv1Umbmg_9gEzx_IN'};
+const SB={url:'https://qkcsbqtbopbfyihyptch.supabase.co',key:'sb_publishable_TT4GhlsbzX8H7Tmv1Umbmg_9gEzx_IN'};
 // GATE=true: paket premium hanya terbuka bagi pemilik akses. Dibiarkan false sampai pembayaran otomatis (Tahap 3) dan panel admin (Tahap 4) siap, agar pembeli lama tetap bisa mengakses.
 let GATE=false;
 const WA='6282330030186',BELI0='https://claude.ai/artifact/6MdEdDa9hH51A16HPpWSqA';let BELI=BELI0,HARGA=30000,BUNDEL=99000;
