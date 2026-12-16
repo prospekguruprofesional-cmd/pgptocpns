@@ -303,10 +303,26 @@ on conflict (key) do nothing;
 
 
 -- ---------------------------------------------------------------------
--- 6. Menjadikan akun sebagai admin
---    Daftar dulu di situs, lalu ganti email di bawah dan jalankan baris ini.
+-- 6. Dua akun admin
+--    a. Kedua admin mendaftar dulu di situs (email dan kata sandi).
+--    b. Ganti 'admin1@contoh.com' dan 'admin2@contoh.com' di bawah
+--       dengan email mereka (di kedua perintah), lalu jalankan.
+--    Perintah pertama mengonfirmasi email mereka secara manual, berguna
+--    jika tautan konfirmasi di email tidak bisa dibuka atau kedaluwarsa.
+--    Perintah kedua menjadikan keduanya admin.
+--    Selama email masih contoh, kedua perintah tidak mengubah apa pun.
 -- ---------------------------------------------------------------------
 
--- insert into public.admins (user_id)
--- select id from auth.users where email = 'email-admin@contoh.com'
--- on conflict do nothing;
+update auth.users
+set email_confirmed_at = now()
+where lower(email) in (lower('royhan.nb@gmail.com'), lower('muhammadrofiqi372@gmail.com'))
+  and email_confirmed_at is null;
+
+insert into public.admins (user_id)
+select id from auth.users
+where lower(email) in (lower('royhan.nb@gmail.com'), lower('muhammadrofiqi372@gmail.com'))
+on conflict do nothing;
+
+-- Cek hasilnya: daftar admin yang aktif.
+select u.email, u.email_confirmed_at is not null as terkonfirmasi
+from public.admins a join auth.users u on u.id = a.user_id;
