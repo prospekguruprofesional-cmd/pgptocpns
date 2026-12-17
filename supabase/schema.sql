@@ -120,8 +120,8 @@ set search_path to 'public'
 as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
-revoke execute on function public.is_admin() from public, anon;
-grant execute on function public.is_admin() to authenticated;
+revoke execute on function public.is_admin() from public;
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- Membuat baris profil dari data pendaftaran.
 create or replace function public.buat_profil()
@@ -315,12 +315,12 @@ on conflict (key) do nothing;
 
 update auth.users
 set email_confirmed_at = now()
-where lower(email) in (lower('royhan.nb@gmail.com'), lower('muhammadrofiqi372@gmail.com'))
+where lower(email) in (lower('admin1@contoh.com'), lower('admin2@contoh.com'))
   and email_confirmed_at is null;
 
 insert into public.admins (user_id)
 select id from auth.users
-where lower(email) in (lower('royhan.nb@gmail.com'), lower('muhammadrofiqi372@gmail.com'))
+where lower(email) in (lower('admin1@contoh.com'), lower('admin2@contoh.com'))
 on conflict do nothing;
 
 -- Cek hasilnya: daftar admin yang aktif.
